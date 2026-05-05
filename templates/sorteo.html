@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Sorteo</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    </head>
+    <body>
+        <div class="contenedor">
+            <form action="{{ url_for('realizar_sorteo') }}" method="post">
+            <h1>Sorteo</h1>
+            <label>Ingrese el Premio:</label>
+            <input type="number" name="premio">
+            <label>Ingrese el primer numero participante:</label>
+            <input type="number" name="num1">
+            <label>Ingrese el segundo numero participante:</label>
+            <input type="number" name="num2">
+            <label>Ingrese el tercer numero participante:</label>
+            <input type="number" name="num3">
+            <button type="submit" class="boton-formulario">Enviar</button>
+            </form>
+            {% if resultado is not none %}
+                {% if resultado[0] %}
+                    <p>Ganaste sorteo con el primer número: {{ resultado[3] }}</p>
+                {% elif resultado[1] %}
+                    <p>Ganaste sorteo con el segundo número: {{ resultado[3] }}</p>
+                {% elif resultado[2] %}
+                    <p>Ganaste sorteo con el tercer número: {{ resultado[3] }}</p>
+                {% else %}
+                    <p>Perdiste sorteo</p>
+                {% endif %}
+            {% endif %}
+        </div>
+    </body>
